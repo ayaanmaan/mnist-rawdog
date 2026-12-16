@@ -13,10 +13,9 @@ def dataset_read(datapath):
         data = np.frombuffer(f.read(), dtype=np.uint8).reshape(shape)
     return data
 
-def plot_viz(images, labels):
+def plot_viz(images, labels, rows, cols):
     # dataset image subplots
-    rows, cols = 4, 4
-    fig, axes = plt.subplots(rows, cols, figsize=(6, 6))
+    fig, axes = plt.subplots(rows, cols, figsize=(3, 3))
     for i, ax in enumerate(axes.flat):
         sample = images[i]
         ax.imshow(sample, cmap="gray", vmin=0, vmax=255)
