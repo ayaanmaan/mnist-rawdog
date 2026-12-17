@@ -40,17 +40,3 @@ def linear_backward(dZ, cache):
     dX = dZ @ W.T
     return (dX, dW, db)
 
-def hidden_layer(X, W, b):
-    Z, cache = linear_forward(X, W, b)
-    H = relu_forward(Z)[0]
-    return Z, H
-
-def loss(X, y, W, b):
-
-    Z1, H = hidden_layer(X, W[0], b[0])
-    Z2, cache3 = linear_forward(H, W[1], b[1])
-    loss, cache4 = cross_entropy_forward(Z2, y)
-    p = cache4[0]
-    return loss
-
-# def net_backward(dlogits, caches):
