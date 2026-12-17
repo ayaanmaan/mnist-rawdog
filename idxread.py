@@ -4,7 +4,7 @@ import gzip
 import numpy as np
 import matplotlib.pyplot as plt
 
-def dataset_read(datapath):
+def dataset_read(datapath: str):
     with gzip.open(datapath, "rb") as f:
         f.read(3) # first two bytes are 0, third one is the payload dtype (uint8)
         ndim = int.from_bytes(f.read(1))
@@ -15,7 +15,7 @@ def dataset_read(datapath):
 
 def plot_viz(images, labels, rows, cols):
     # dataset image subplots
-    fig, axes = plt.subplots(rows, cols, figsize=(3, 3))
+    fig, axes = plt.subplots(rows, cols, figsize=(3, 3), squeeze=False)
     for i, ax in enumerate(axes.flat):
         sample = images[i]
         ax.imshow(sample, cmap="gray", vmin=0, vmax=255)
